@@ -1,0 +1,25 @@
+#inserting record to emp table 
+import mysql.connector as sql
+import pandas as pd
+
+db_connection = sql.connect("host='localhost',database='sbu',user='root',password=")
+db_cursor=db_connection.cursor()
+db_cursor.execute("INSERT INTO empdet(ecode,ename,sal,dcode)
+VALUES('E011','Hari',32165.'HR')")
+db_connection.commite()
+print(db_cursor.rowcount,"record inserted.")
+
+ch=pd.read_sql('SELECT*FROM empdet',con=db_connection)
+print(ch)
+=============
+python -m pip install pandas
+========
+db_connection = sql.connect("host='localhost',database='sbu',user='root',password=")
+db_cursor=db_connection.cursor()
+db_cursor.execute("UPDATE empdet SET sal=sal+sal*(10/100)WHERE ecode='E005'")
+
+db_connection.commite()
+print('RECORD UPDATED')
+
+ch=pd.read_sql('SELECT*FROM empdet',con=db_connection)
+print(ch)
